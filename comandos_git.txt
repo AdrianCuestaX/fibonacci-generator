@@ -1,0 +1,159 @@
+# ============================================
+# COMANDOS RÁPIDOS DE GIT - GUÍA DE REFERENCIA
+# ============================================
+
+# ===== CONFIGURACIÓN INICIAL (Solo una vez) =====
+git config --global user.name "Tu Nombre"
+git config --global user.email "tuemail@ejemplo.com"
+git config --global credential.helper wincred
+
+# ===== INICIAR PROYECTO =====
+git init
+git add .
+git commit -m "Initial commit: Proyecto Fibonacci con interfaz gráfica"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/fibonacci-generator.git
+git push -u origin main
+
+# ===== FLUJO DE TRABAJO DIARIO =====
+
+# 1. Actualizar tu código con los cambios de GitHub
+git pull origin main
+
+# 2. Crear una nueva rama para trabajar
+git checkout -b feature/nombre-funcionalidad
+
+# 3. Ver qué archivos has modificado
+git status
+
+# 4. Agregar archivos modificados
+git add .                    # Agregar todos los archivos
+git add archivo.py           # Agregar un archivo específico
+
+# 5. Hacer commit con mensaje descriptivo
+git commit -m "feat: Descripción de los cambios"
+
+# 6. Subir la rama a GitHub
+git push origin feature/nombre-funcionalidad
+
+# 7. Volver a la rama principal
+git checkout main
+
+# 8. Fusionar los cambios
+git merge feature/nombre-funcionalidad
+
+# 9. Subir cambios a main
+git push origin main
+
+# 10. Eliminar rama (opcional)
+git branch -d feature/nombre-funcionalidad
+
+# ===== COMANDOS ÚTILES =====
+
+# Ver historial de commits
+git log --oneline --graph --all
+
+# Ver diferencias antes de commit
+git diff
+
+# Ver todas las ramas
+git branch -a
+
+# Cambiar de rama
+git checkout nombre-rama
+
+# Deshacer cambios no guardados
+git checkout -- archivo.py
+
+# Ver estado actual
+git status
+
+# ===== EJEMPLOS DE RAMAS SEGÚN TIPO DE TRABAJO =====
+
+# Nueva funcionalidad
+git checkout -b feature/exportar-csv
+
+# Corrección de bug
+git checkout -b bugfix/error-calculo
+
+# Mejora de documentación
+git checkout -b docs/actualizar-readme
+
+# Refactorización
+git checkout -b refactor/optimizar-codigo
+
+# ===== MENSAJES DE COMMIT RECOMENDADOS =====
+
+# feat: Nueva funcionalidad
+git commit -m "feat: Agregar botón de exportar resultados"
+
+# fix: Corrección de errores
+git commit -m "fix: Corregir validación de números negativos"
+
+# docs: Documentación
+git commit -m "docs: Actualizar guía de instalación"
+
+# refactor: Refactorización
+git commit -m "refactor: Separar lógica de presentación"
+
+# style: Formato
+git commit -m "style: Mejorar formato del código"
+
+# ===== SOLUCIÓN RÁPIDA DE PROBLEMAS =====
+
+# Si olvidaste hacer pull antes de trabajar
+git stash                    # Guardar cambios temporalmente
+git pull origin main         # Actualizar
+git stash pop               # Recuperar cambios
+
+# Si quieres deshacer el último commit (sin perder cambios)
+git reset --soft HEAD~1
+
+# Si quieres ver quién modificó cada línea
+git blame archivo.py
+
+# ===== ATAJOS ÚTILES =====
+
+# Ver configuración actual
+git config --list
+
+# Ver repositorios remotos
+git remote -v
+
+# Actualizar desde GitHub
+git pull
+
+# Subir a GitHub
+git push
+
+# ===== WORKFLOW COMPLETO EJEMPLO =====
+
+# Día 1: Empezar nueva funcionalidad
+git checkout main
+git pull origin main
+git checkout -b feature/agregar-graficos
+# ... hacer cambios ...
+git add .
+git commit -m "feat: Agregar visualización con matplotlib"
+git push origin feature/agregar-graficos
+
+# Día 2: Continuar trabajando
+git checkout feature/agregar-graficos
+# ... hacer más cambios ...
+git add .
+git commit -m "feat: Mejorar diseño de gráficos"
+git push origin feature/agregar-graficos
+
+# Día 3: Terminar y fusionar
+git checkout main
+git pull origin main
+git merge feature/agregar-graficos
+git push origin main
+git branch -d feature/agregar-graficos
+
+# ===== NOTAS IMPORTANTES =====
+# 1. Siempre haz 'git pull' antes de empezar a trabajar
+# 2. Haz commits pequeños y frecuentes
+# 3. Usa mensajes descriptivos en los commits
+# 4. Crea una rama nueva para cada funcionalidad
+# 5. No subas archivos sensibles (contraseñas, tokens)
